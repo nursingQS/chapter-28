@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pediatric Nursing Flashcards - Chapter 28: Hematologic & Immunologic Dysfunction</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #4a148c 0%, #311b92 100%);
+            min-height: 100vh;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            height: 96vh;
+            background: #f3e5f5;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 3px solid #ffd600;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #6a1b9a, #4a148c);
+            color: white;
+            padding: 12px 15px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><circle cx="30" cy="30" r="10" fill="white"/><circle cx="70" cy="30" r="10" fill="white"/><circle cx="50" cy="70" r="15" fill="white"/><path d="M40,40 L60,40 L50,60 Z" fill="white"/></svg>');
+            background-size: 80px 80px;
+        }
+        
+        .header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+            position: relative;
+            color: #ede7f6;
+            line-height: 1.2;
+        }
+        
+        .header .subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            position: relative;
+            color: #d1c4e9;
+            margin-bottom: 8px;
+        }
+        
+        .progress {
+            background: #4a148c;
+            height: 6px;
+            width: 100%;
+            flex-shrink: 0;
+            border-radius: 0 0 5px 5px;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #ffd600, #ffab00);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .section-nav {
+            display: flex;
+            gap: 6px;
+            padding: 8px 10px;
+            background: linear-gradient(135deg, #5e35b1, #4a148c);
+            border-bottom: 1px solid #ffd600;
+            flex-shrink: 0;
+            overflow-x: auto;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .section-btn {
+            padding: 5px 10px;
+            border: 2px solid #ffd600;
+            background: rgba(255, 255, 255, 0.95);
+            color: #4a148c;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            flex-shrink: 0;
+            min-width: 120px;
+            text-align: center;
+        }
+        
+        .section-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(255, 214, 0, 0.4);
+        }
+        
+        .section-btn.active {
+            background: linear-gradient(135deg, #ffd600, #ffab00);
+            color: #311b92;
+            border-color: #4a148c;
+            box-shadow: 0 6px 12px rgba(255, 214, 0, 0.5);
+        }
+        
+        .flashcard {
+            padding: 12px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #f3e5f5;
+            overflow: hidden;
+            min-height: 0;
+        }
+        
+        .question-container {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            background: white;
+            padding: 12px;
+            border-radius: 10px;
+            border-left: 6px solid #ffd600;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+        
+        .question-icon {
+            background: linear-gradient(135deg, #6a1b9a, #ffd600);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: bold;
+            flex-shrink: 0;
+            box-shadow: 0 4px 8px rgba(106, 27, 154, 0.4);
+        }
+        
+        .question {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            color: #263238;
+            flex-grow: 1;
+            font-weight: 500;
+            overflow-wrap: break-word;
+            hyphens: auto;
+        }
+        
+        .multiple-select-indicator {
+            background: #d32f2f;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            margin-left: 6px;
+            white-space: nowrap;
+            box-shadow: 0 3px 6px rgba(211, 47, 47, 0.3);
+            flex-shrink: 0;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 8px;
+            flex: 1;
+            overflow: hidden;
+            min-height: 0;
+        }
+        
+        .option {
+            padding: 8px 10px;
+            border: 2px solid #d1c4e9;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.85rem;
+            line-height: 1.3;
+            flex-shrink: 0;
+            min-height: 45px;
+        }
+        
+        .option:hover {
+            background: #ede7f6;
+            border-color: #ffd600;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(255, 214, 0, 0.2);
+        }
+        
+        .option-letter {
+            background: #e1bee7;
+            color: #6a1b9a;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+            border: 2px solid #ce93d8;
+        }
+        
+        /* CORRECT - ALWAYS GREEN */
+        .option.correct {
+            background: #c8e6c9;
+            border-color: #388e3c;
+            color: #1b5e20;
+        }
+        
+        .option.correct .option-letter {
+            background: #388e3c;
+            color: white;
+            border-color: #388e3c;
+        }
+        
+        /* INCORRECT - ALWAYS RED */
+        .option.incorrect {
+            background: #ffcdd2;
+            border-color: #d32f2f;
+            color: #b71c1c;
+        }
+        
+        .option.incorrect .option-letter {
+            background: #d32f2f;
+            color: white;
+            border-color: #d32f2f;
+        }
+        
+        .option.selected {
+            background: #e1bee7;
+            border-color: #ffd600;
+            color: #4a148c;
+        }
+        
+        .option.selected .option-letter {
+            background: #ffd600;
+            color: #4a148c;
+            border-color: #6a1b9a;
+        }
+        
+        .feedback {
+            padding: 8px 10px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+        
+        .feedback.correct {
+            background: #c8e6c9;
+            border: 3px solid #388e3c;
+            color: #1b5e20;
+            display: flex;
+        }
+        
+        .feedback.incorrect {
+            background: #ffcdd2;
+            border: 3px solid #d32f2f;
+            color: #b71c1c;
+            display: flex;
+        }
+        
+        .feedback-icon {
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            background: #d1c4e9;
+            border-top: 2px solid #b39ddb;
+            flex-shrink: 0;
+            gap: 8px;
+        }
+        
+        .counter {
+            font-weight: bold;
+            color: #4a148c;
+            font-size: 0.9rem;
+            background: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            border: 2px solid #ffd600;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+        
+        .btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #6a1b9a, #ffd600);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(106, 27, 154, 0.4);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #5e35b1, #6a1b9a);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(94, 53, 177, 0.4);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #ffd600, #ffab00);
+            color: #212529;
+        }
+        
+        .btn-warning:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(255, 214, 0, 0.4);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #d32f2f, #b71c1c);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(211, 47, 47, 0.4);
+        }
+        
+        .rationale {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border: 3px solid #ffb300;
+            border-radius: 10px;
+            padding: 10px;
+            margin-top: 8px;
+            display: none;
+            box-shadow: 0 4px 12px rgba(255, 179, 0, 0.2);
+            flex-shrink: 0;
+            overflow: hidden;
+            max-height: 120px;
+        }
+        
+        .rationale.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+        
+        .rationale h4 {
+            color: #ff8f00;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+        }
+        
+        .rationale p {
+            color: #856404;
+            line-height: 1.4;
+            font-size: 0.8rem;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .stats {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            margin-top: 4px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+        
+        .stat {
+            background: rgba(255,255,255,0.2);
+            padding: 4px 8px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            white-space: nowrap;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .cancel-selection {
+            background: linear-gradient(135deg, #d32f2f, #b71c1c);
+            color: white;
+            margin: 0 auto 8px auto;
+            display: none;
+            box-shadow: 0 4px 10px rgba(211, 47, 47, 0.3);
+            flex-shrink: 0;
+        }
+        
+        .cancel-selection:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(211, 47, 47, 0.4);
+        }
+        
+        .cancel-selection.show {
+            display: flex;
+        }
+        
+        .multiple-select-instructions {
+            text-align: center;
+            color: #d32f2f;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+            background: #fff3cd;
+            padding: 6px;
+            border-radius: 8px;
+            border: 2px solid #ffeaa7;
+            flex-shrink: 0;
+        }
+        
+        .calculation-container {
+            background: linear-gradient(135deg, #f3e5f5, #e8eaf6);
+            border-radius: 8px;
+            padding: 10px;
+            border: 2px solid #d1c4e9;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-height: 0;
+        }
+        
+        .calculation-question {
+            font-size: 0.85rem;
+            color: #263238;
+            font-weight: 500;
+            margin-bottom: 10px;
+            padding: 8px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #d1c4e9;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            max-height: 4.5em;
+            flex-shrink: 0;
+        }
+        
+        .calculation-options {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 5px;
+            overflow: hidden;
+            padding: 2px;
+            min-height: 0;
+        }
+        
+        .calculation-option {
+            padding: 8px;
+            border: 2px dashed #ffd600;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #6a1b9a;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            overflow: hidden;
+            line-height: 1.2;
+        }
+        
+        .calculation-option:hover {
+            background: #ede7f6;
+            border-style: solid;
+            border-color: #ffd600;
+        }
+        
+        .calculation-option.correct {
+            background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+            border-color: #388e3c;
+            border-style: solid;
+            color: #1b5e20;
+        }
+        
+        .calculation-option.incorrect {
+            background: linear-gradient(135deg, #ffcdd2, #ef9a9a);
+            border-color: #d32f2f;
+            border-style: solid;
+            color: #b71c1c;
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important;
+        }
+        
+        /* Remove all scrollbars */
+        .options,
+        .calculation-options,
+        .rationale,
+        .container,
+        .flashcard,
+        body {
+            overflow: hidden !important;
+            -ms-overflow-style: none !important;
+            scrollbar-width: none !important;
+        }
+        
+        .options::-webkit-scrollbar,
+        .calculation-options::-webkit-scrollbar,
+        .rationale::-webkit-scrollbar {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                height: 98vh;
+            }
+            
+            .section-btn {
+                min-width: 100px;
+                font-size: 0.7rem;
+                padding: 4px 8px;
+            }
+            
+            .calculation-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .header {
+                padding: 10px 12px;
+            }
+            
+            .header h1 {
+                font-size: 1.2rem;
+            }
+            
+            .navigation {
+                padding: 8px 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 6px;
+            }
+            
+            .counter {
+                order: -1;
+                width: 100%;
+                text-align: center;
+                margin-bottom: 4px;
+                font-size: 0.8rem;
+            }
+            
+            .btn {
+                padding: 6px 10px;
+                font-size: 0.75rem;
+            }
+            
+            .question {
+                font-size: 0.85rem;
+            }
+            
+            .option {
+                font-size: 0.8rem;
+                padding: 6px 8px;
+                min-height: 40px;
+            }
+            
+            .question-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 0.9rem;
+            }
+            
+            .option-letter {
+                width: 22px;
+                height: 22px;
+                font-size: 0.75rem;
+            }
+        }
+        
+        @media (max-height: 700px) {
+            .container {
+                height: 99vh;
+            }
+            
+            .header {
+                padding: 8px 10px;
+            }
+            
+            .header h1 {
+                font-size: 1.1rem;
+            }
+            
+            .header .subtitle {
+                font-size: 0.8rem;
+            }
+            
+            .question-container {
+                padding: 10px;
+                margin-bottom: 6px;
+            }
+            
+            .question {
+                font-size: 0.8rem;
+                line-height: 1.3;
+            }
+            
+            .option {
+                padding: 6px 8px;
+                min-height: 35px;
+                font-size: 0.75rem;
+            }
+            
+            .navigation {
+                padding: 6px 8px;
+            }
+            
+            .rationale {
+                max-height: 80px;
+                padding: 8px;
+            }
+            
+            .feedback {
+                padding: 6px 8px;
+                font-size: 0.75rem;
+            }
+            
+            .option-letter {
+                width: 20px;
+                height: 20px;
+                font-size: 0.7rem;
+            }
+            
+            .stats {
+                display: none;
+            }
+        }
+        
+        @media (max-height: 600px) {
+            .question-container {
+                padding: 8px;
+            }
+            
+            .question-icon {
+                width: 30px;
+                height: 30px;
+                font-size: 0.8rem;
+            }
+            
+            .option {
+                min-height: 30px;
+                padding: 4px 6px;
+                font-size: 0.7rem;
+            }
+            
+            .option-letter {
+                width: 18px;
+                height: 18px;
+                font-size: 0.65rem;
+            }
+            
+            .btn {
+                padding: 5px 8px;
+                font-size: 0.7rem;
+            }
+            
+            .rationale {
+                max-height: 60px;
+                padding: 6px;
+            }
+            
+            .rationale p {
+                font-size: 0.7rem;
+                line-height: 1.3;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏥 Chapter 28: Hematologic & Immunologic Dysfunction</h1>
+            <div class="subtitle">Purple/Gold Hematology Theme - Blood & Immune Disorders</div>
+            <div class="stats">
+                <div class="stat">📚 65 Questions</div>
+                <div class="stat">🎯 Immediate Feedback</div>
+                <div class="stat">✅ Green/Red System</div>
+                <div class="stat">🧮 Calculation Questions</div>
+            </div>
+        </div>
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        
+        <div class="section-nav">
+            <button class="section-btn active" onclick="setSection('multiple-choice')">Multiple Choice (48)</button>
+            <button class="section-btn" onclick="setSection('multiple-response')">Multiple Response (10)</button>
+            <button class="section-btn" onclick="setSection('calculations')">Calculations (7)</button>
+            <button class="section-btn" onclick="setSection('all')">All Mixed (65)</button>
+        </div>
+        
+        <div class="flashcard">
+            <div class="question-container">
+                <div class="question-icon" id="questionNumber">1</div>
+                <div class="question" id="question"></div>
+                <div class="multiple-select-indicator" id="multipleSelectIndicator" style="display: none;">Multiple Answers</div>
+            </div>
+            
+            <div class="multiple-select-instructions" id="multipleSelectInstructions" style="display: none;">
+                💡 Select ALL correct answers
+            </div>
+            
+            <div class="options" id="options"></div>
+            
+            <div class="calculation-container" id="calculationContainer" style="display: none;">
+                <div class="calculation-question" id="calculationQuestion"></div>
+                <div class="calculation-options" id="calculationOptions"></div>
+            </div>
+            
+            <button class="btn cancel-selection" id="cancelBtn" onclick="cancelSelection()">
+                🔄 Reset
+            </button>
+            
+            <div class="feedback" id="feedback">
+                <div class="feedback-icon" id="feedbackIcon"></div>
+                <div id="feedbackText"></div>
+            </div>
+            <div class="rationale" id="rationale">
+                <h4>💡 Rationale:</h4>
+                <p id="rationaleText"></p>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <button class="btn btn-secondary" id="prevBtn" onclick="previousCard()">
+                ⬅️ Prev
+            </button>
+            <div class="counter" id="counter">1/48</div>
+            <button class="btn btn-warning" id="submitBtn" onclick="submitAnswer()" style="display: none;">
+                ✅ Submit
+            </button>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextCard()">
+                Next ➡️
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Chapter 28 Data - Hematologic & Immunologic Dysfunction
+        const sections = {
+            'multiple-choice': [
+                {
+                    question: "The regulation of red blood cell (RBC) production is thought to be controlled by which physiologic factor?",
+                    options: ["Hemoglobin", "Tissue hypoxia", "Reticulocyte count", "Number of RBCs"],
+                    correct: 1,
+                    rationale: "When tissue hypoxia occurs, the kidneys release erythropoietin into the bloodstream. This stimulates the marrow to produce new RBCs."
+                },
+                {
+                    question: "What physiologic defect is responsible for causing anemia?",
+                    options: ["Increased blood viscosity", "Depressed hematopoietic system", "Presence of abnormal hemoglobin", "Decreased oxygen-carrying capacity of blood"],
+                    correct: 3,
+                    rationale: "Anemia is a condition in which the number of red blood cells or hemoglobin concentration is reduced below normal values for age. This results in a decreased oxygen-carrying capacity of blood."
+                },
+                {
+                    question: "A mother states that she brought her child to the clinic because the 3-year-old girl was not keeping up with her siblings. During physical assessment, the nurse notes that the child has pale skin and conjunctiva and has muscle weakness. The hemoglobin on admission is 6.4 g/dl. After notifying the practitioner of the results, what nursing priority intervention should occur next?",
+                    options: [
+                        "Reduce environmental stimulation to prevent seizures.",
+                        "Have the laboratory repeat the analysis with a new specimen.",
+                        "Minimize energy expenditure to decrease cardiac workload.",
+                        "Administer intravenous fluids to correct the dehydration."
+                    ],
+                    correct: 2,
+                    rationale: "The child has a critically low hemoglobin value. When the oxygen-carrying capacity of the blood decreases slowly, the child is able to compensate by increasing cardiac output. With the increasing workload of the heart, additional stress can lead to cardiac failure."
+                },
+                {
+                    question: "A child with severe anemia requires a unit of red blood cells (RBCs). The nurse explains to the child that the transfusion is necessary for which reason?",
+                    options: [
+                        "Allow her parents to come visit her.",
+                        "Fight the infection that she now has.",
+                        "Increase her energy so she will not be so tired.",
+                        "Help her body stop bleeding by forming a clot (scab)."
+                    ],
+                    correct: 2,
+                    rationale: "The indication for RBC transfusion is risk of cardiac decompensation. When the number of circulating RBCs is increased, tissue hypoxia decreases, cardiac function is improved, and the child will have more energy."
+                },
+                {
+                    question: "An 8-year-old girl is receiving a blood transfusion when the nurse notes that she has developed precordial pain, dyspnea, distended neck veins, slight cyanosis, and a dry cough. These manifestations are most suggestive of what complication?",
+                    options: ["Air embolism", "Allergic reaction", "Hemolytic reaction", "Circulatory overload"],
+                    correct: 3,
+                    rationale: "The signs of circulatory overload include distended neck veins, hypertension, crackles, a dry cough, cyanosis, and precordial pain."
+                },
+                {
+                    question: "What explanation provides the rationale for why iron-deficiency anemia is common during infancy?",
+                    options: [
+                        "Cows milk is a poor source of iron.",
+                        "Iron cannot be stored during fetal development.",
+                        "Fetal iron stores are depleted by 1 month of age.",
+                        "Dietary iron cannot be started until 12 months of age."
+                    ],
+                    correct: 0,
+                    rationale: "Children between the ages of 12 and 36 months are at risk for anemia because cows milk is a major component of their diet, and it is a poor source of iron."
+                },
+                {
+                    question: "What statement best describes iron deficiency anemia in infants?",
+                    options: [
+                        "It is caused by depression of the hematopoietic system.",
+                        "Diagnosis is easily made because of the infant's emaciated appearance.",
+                        "It results from a decreased intake of milk and the premature addition of solid foods.",
+                        "Clinical manifestations are related to a reduction in the amount of oxygen available to tissues."
+                    ],
+                    correct: 3,
+                    rationale: "In iron-deficiency anemia, the child's clinical appearance is a result of the anemia, not the underlying cause. The clinical manifestations result from decreased intake of iron-fortified solid foods and an excessive intake of milk."
+                },
+                {
+                    question: "What information should the nurse include when teaching the mother of a 9-month-old infant about administering liquid iron preparations?",
+                    options: [
+                        "Give with meals.",
+                        "Stop immediately if nausea and vomiting occur.",
+                        "Adequate dosage will turn the stools a tarry green color.",
+                        "Allow preparation to mix with saliva and bathe the teeth before swallowing."
+                    ],
+                    correct: 2,
+                    rationale: "The nurse should prepare the mother for the anticipated change in the child's stools. If the iron dose is adequate, the stools will become a tarry green color."
+                },
+                {
+                    question: "Therapeutic management of a 6-year-old child with hereditary spherocytosis (HS) should include which therapeutic intervention?",
+                    options: [
+                        "Perform a splenectomy.",
+                        "Supplement the diet with calcium.",
+                        "Institute a maintenance transfusion program.",
+                        "Increase intake of iron-rich foods such as meat."
+                    ],
+                    correct: 0,
+                    rationale: "Splenectomy corrects the hemolysis that occurs in HS. The splenectomy is generally reserved for children older than age 5 years with symptomatic anemia."
+                },
+                {
+                    question: "What condition occurs when the normal adult hemoglobin is partly or completely replaced by abnormal hemoglobin?",
+                    options: ["Aplastic anemia", "Sickle cell anemia", "Thalassemia major", "Iron deficiency anemia"],
+                    correct: 1,
+                    rationale: "Sickle cell anemia is one of a group of diseases collectively called hemoglobinopathies, in which normal adult hemoglobin is replaced by abnormal hemoglobin."
+                },
+                {
+                    question: "The parents of a child with sickle cell anemia (SCA) are concerned about subsequent children having the disease. What statement most accurately reflects inheritance of SCA?",
+                    options: [
+                        "SCA is not inherited.",
+                        "All siblings will have SCA.",
+                        "Each sibling has a 25% chance of having SCA.",
+                        "There is a 50% chance of siblings having SCA."
+                    ],
+                    correct: 2,
+                    rationale: "SCA is inherited as an autosomal recessive disorder. In this inheritance pattern, each child born to these parents has a 25% chance of having the disorder."
+                },
+                {
+                    question: "The clinical manifestations of sickle cell anemia (SCA) are primarily the result of which physiologic alteration?",
+                    options: ["Decreased blood viscosity", "Deficiency in coagulation", "Increased red blood cell (RBC) destruction", "Greater affinity for oxygen"],
+                    correct: 2,
+                    rationale: "The clinical features of SCA are primarily the result of increased RBC destruction and obstruction caused by the sickle-shaped RBCs."
+                },
+                {
+                    question: "A school-age child is admitted in vasoocclusive sickle cell crisis (pain episode). The child's care should include which therapeutic interventions?",
+                    options: [
+                        "Hydration and pain management",
+                        "Oxygenation and factor VIII replacement",
+                        "Electrolyte replacement and administration of heparin",
+                        "Correction of alkalosis and reduction of energy expenditure"
+                    ],
+                    correct: 0,
+                    rationale: "The management of crises includes adequate hydration, pain management, minimization of energy expenditures, electrolyte replacement, and blood component therapy if indicated."
+                },
+                {
+                    question: "A child with sickle cell anemia (SCA) develops severe chest and back pain, fever, a cough, and dyspnea. What should be the first action by the nurse?",
+                    options: [
+                        "Administer 100% oxygen to relieve hypoxia.",
+                        "Notify the practitioner because chest syndrome is suspected.",
+                        "Infuse intravenous antibiotics as soon as cultures are obtained.",
+                        "Give ordered pain medication to relieve symptoms of pain episode."
+                    ],
+                    correct: 1,
+                    rationale: "These are the symptoms of chest syndrome, which is a medical emergency. Notifying the practitioner is the priority action."
+                },
+                {
+                    question: "In a child with sickle cell anemia (SCA), adequate hydration is essential to minimize sickling and delay the vasoocclusion and hypoxia-ischemia cycle. What information should the nurse share with parents in a teaching plan?",
+                    options: [
+                        "Encourage drinking.",
+                        "Keep accurate records of output.",
+                        "Check for moist mucous membranes.",
+                        "Monitor the concentration of the child's urine."
+                    ],
+                    correct: 2,
+                    rationale: "Children with SCA have impaired kidney function and cannot concentrate urine. Parents are taught signs of dehydration and ways to minimize loss of fluid to the environment."
+                },
+                {
+                    question: "What statement best describes b-thalassemia major (Cooley anemia)?",
+                    options: [
+                        "It is an acquired hemolytic anemia.",
+                        "Inadequate numbers of red blood cells (RBCs) are present.",
+                        "Increased incidence occurs in families of Mediterranean extraction.",
+                        "It commonly occurs in individuals from West Africa."
+                    ],
+                    correct: 2,
+                    rationale: "Individuals who live near the Mediterranean Sea and their descendants have the highest incidence of thalassemia."
+                },
+                {
+                    question: "What therapeutic intervention is most appropriate for a child with b-thalassemia major?",
+                    options: ["Oxygen therapy", "Supplemental iron", "Adequate hydration", "Frequent blood transfusions"],
+                    correct: 3,
+                    rationale: "The goal of medical management is to maintain sufficient hemoglobin (>9.5 g/dl) to prevent bone marrow expansion. This is achieved through a long-term transfusion program."
+                },
+                {
+                    question: "Iron overload is a side effect of chronic transfusion therapy. What treatment assists in minimizing this complication?",
+                    options: [
+                        "Magnetic therapy",
+                        "Infusion of deferoxamine",
+                        "Hemoglobin electrophoresis",
+                        "Washing red blood cells (RBCs) to reduce iron"
+                    ],
+                    correct: 1,
+                    rationale: "Deferoxamine infusions in combination with vitamin C allow the iron to remain in a more chelatable form. The iron can then be excreted more easily."
+                },
+                {
+                    question: "In which condition are all the formed elements of the blood simultaneously depressed?",
+                    options: ["Aplastic anemia", "Sickle cell anemia", "Thalassemia major", "Iron deficiency anemia"],
+                    correct: 0,
+                    rationale: "Aplastic anemia refers to a bone marrow failure condition in which the formed elements of the blood are simultaneously depressed."
+                },
+                {
+                    question: "For children who do not have a matched sibling bone marrow donor, the therapeutic management of aplastic anemia includes what intervention?",
+                    options: ["Antibiotics", "Antiretroviral drugs", "Iron supplementation", "Immunosuppressive therapy"],
+                    correct: 3,
+                    rationale: "It is thought that aplastic anemia may be an autoimmune disease. Immunosuppressive therapy has greatly improved the prognosis for patients with aplastic anemia."
+                },
+                {
+                    question: "What statement is descriptive of most cases of hemophilia?",
+                    options: [
+                        "X-linked recessive deficiency of platelets causing prolonged bleeding",
+                        "X-linked recessive inherited disorder in which a blood clotting factor is deficient",
+                        "Autosomal dominant deficiency of a factor involved in the blood-clotting reaction",
+                        "Y-linked recessive inherited disorder in which the red blood cells become moon shaped"
+                    ],
+                    correct: 1,
+                    rationale: "The inheritance pattern in 80% of all the cases of hemophilia is X-linked recessive. The two most common forms are factor VIII deficiency and factor IX deficiency."
+                },
+                {
+                    question: "The nurse is teaching the family of a child, age 8 years, with moderate hemophilia about home care. What should the nurse tell the family to do to minimize joint injury?",
+                    options: [
+                        "Administer nonsteroidal anti-inflammatory drugs (NSAIDs).",
+                        "Administer DDAVP (synthetic vasopressin).",
+                        "Provide intravenous (IV) infusion of factor VIII concentrates.",
+                        "Encourage elevation and application of ice to the involved joint."
+                    ],
+                    correct: 2,
+                    rationale: "Parents are taught home infusion of factor VIII concentrate. For moderate and severe hemophilia, prompt IV administration is essential to prevent joint injury."
+                },
+                {
+                    question: "What condition is an acquired hemorrhagic disorder that is characterized by excessive destruction of platelets?",
+                    options: ["Aplastic anemia", "Thalassemia major", "Idiopathic thrombocytopenic purpura", "Disseminated intravascular coagulation"],
+                    correct: 2,
+                    rationale: "Idiopathic thrombocytopenic purpura is an acquired hemorrhagic disorder characterized by an excessive destruction of platelets."
+                },
+                {
+                    question: "Care for the child with acute idiopathic thrombocytopenic purpura (ITP) includes which therapeutic intervention?",
+                    options: ["Splenectomy", "Intravenous administration of anti-D antibody", "Use of nonsteroidal anti-inflammatory drugs (NSAIDs)", "Helping child participate in sports"],
+                    correct: 1,
+                    rationale: "Anti-D antibody causes an increase in platelet count approximately 48 hours after administration."
+                },
+                {
+                    question: "A toddler is diagnosed with chronic benign neutropenia. The parents are being taught about caring for their child. What information is important to include?",
+                    options: [
+                        "Avoid large indoor crowds and people who are ill.",
+                        "Parenteral antibiotics are necessary to control disease.",
+                        "Frequent rest periods are needed during the daytime.",
+                        "List the side effects of corticosteroids used to decrease inflammation."
+                    ],
+                    correct: 0,
+                    rationale: "The parents are taught to minimize risk of infection by avoiding crowded areas and individuals who are ill."
+                },
+                {
+                    question: "The majority of children in the United States with human immunodeficiency virus (HIV) infection acquired the disease by which means?",
+                    options: ["Through sexual contact", "From a blood transfusion", "By using intravenous (IV) drugs", "Perinatally from their mothers"],
+                    correct: 3,
+                    rationale: "More than 90% of the children with HIV under 13 years who were reported to the Centers for Disease Control and Prevention acquired the infection during the perinatal period."
+                },
+                {
+                    question: "A young child with human immunodeficiency virus (HIV) is receiving several antiretroviral drugs. What is the purpose of these drugs?",
+                    options: ["Cure the disease.", "Delay disease progression.", "Prevent spread of infection.", "Treat Pneumocystis carinii pneumonia."],
+                    correct: 1,
+                    rationale: "Although not a cure, these antiretroviral drugs can suppress viral replication, preventing further deterioration of the immune system, and delay disease progression."
+                },
+                {
+                    question: "The nurse is planning care for an adolescent with acquired immunodeficiency syndrome. What is the priority nursing goal?",
+                    options: ["Prevent infection.", "Prevent secondary cancers.", "Identify source of infection.", "Restore immunologic defenses."],
+                    correct: 0,
+                    rationale: "As a result of the immunocompromise that is associated with HIV infection, the prevention of infection is paramount."
+                },
+                {
+                    question: "The school nurse is informed that a child with human immunodeficiency virus (HIV) infection will be attending school soon. What is an important nursing intervention to include in the plan of care?",
+                    options: [
+                        "Carefully follow universal precautions.",
+                        "Inform the parents of the other children.",
+                        "Determine how the child became infected.",
+                        "Reassure other children that they will not become infected."
+                    ],
+                    correct: 0,
+                    rationale: "Universal precautions are necessary to prevent further transmission of the disease."
+                },
+                {
+                    question: "What condition is an inherited immunodeficiency disorder characterized by absence of both humoral and cell-mediated immunity?",
+                    options: ["Fanconi syndrome", "Wiskott-Aldrich syndrome", "Acquired immunodeficiency syndrome (AIDS)", "Severe combined immunodeficiency syndrome (SCIDS)"],
+                    correct: 3,
+                    rationale: "SCIDS is a genetic disorder that results in deficits of both humoral and cellular immunity."
+                },
+                {
+                    question: "The nurse is preparing a community outreach program about the prevention of iron-deficiency anemia in infants. What statement should the nurse include in the program?",
+                    options: [
+                        "Whole milk can be introduced into the infant's diet in small amounts at 6 months.",
+                        "Iron supplements cannot be given until the infant is older than 1 year of age.",
+                        "Iron-fortified cereal should be introduced to the infant at 2 months of age.",
+                        "Breast milk or iron-fortified formula should be used for the first 12 months."
+                    ],
+                    correct: 3,
+                    rationale: "Prevention, the primary goal in iron-deficiency anemia, is achieved through optimal nutrition. The American Academy of Pediatrics recommends feeding an infant only breast milk or iron-fortified formula for the first 12 months of life."
+                },
+                {
+                    question: "A 5-year-old child is admitted to the hospital in a sickle cell crisis. The child has been alert and oriented but in severe pain. The nurse notes that the child is complaining of a headache and is having unilateral hemiplegia. What action should the nurse implement?",
+                    options: [
+                        "Notify the health care provider.",
+                        "Place the child on bed rest.",
+                        "Administer a dose of hydrocodone (Vicodin).",
+                        "Start O2 per the hospital's protocol."
+                    ],
+                    correct: 0,
+                    rationale: "Any number of neurologic symptoms can indicate a minor cerebral insult, such as headache, aphasia, weakness, convulsions, visual disturbances, or unilateral hemiplegia. The nurse should notify the health care provider."
+                },
+                {
+                    question: "What pain medication is contraindicated in children with sickle cell disease (SCD)?",
+                    options: ["Meperidine (Demerol)", "Hydrocodone (Vicodin)", "Morphine sulfate", "Ketorolac (Toradol)"],
+                    correct: 0,
+                    rationale: "Meperidine (Demerol) is not recommended. Normeperidine, a metabolite of meperidine, is a central nervous system stimulant that produces anxiety, tremors, myoclonus, and generalized seizures when it accumulates with repetitive dosing."
+                },
+                {
+                    question: "In anticipation of the admission of a child with hereditary spherocytosis (HS) who is experiencing an aplastic crisis, what action should the nurse plan?",
+                    options: [
+                        "Secure an isolation room.",
+                        "Prepare for a transfusion of packed red blood cells.",
+                        "Anticipate preoperative preparation for a splenectomy.",
+                        "Gather equipment and medication for treatment of shock."
+                    ],
+                    correct: 1,
+                    rationale: "In hereditary spherocytosis, aplastic crisis results in a sudden cessation of RBC production by the bone marrow. Hemoglobin and hematocrit values drop rapidly, which results in severe anemia. Transfusion support may be needed."
+                },
+                {
+                    question: "A child with hemophilia A will have which abnormal laboratory result?",
+                    options: ["PT (ProTime)", "Platelet count", "Fibrinogen level", "PTT (partial thromboplastin time)"],
+                    correct: 3,
+                    rationale: "The basic defect of hemophilia A is a deficiency of factor VIII. The partial thromboplastin time measures abnormalities in the intrinsic pathway."
+                },
+                {
+                    question: "A child with hemophilia A is scheduled for surgery. What precautions should the nurse institute with this child?",
+                    options: [
+                        "Handle the child gently when transferring to a cart.",
+                        "Caution the child not to brush his teeth before surgery.",
+                        "Use tape sparingly on postoperative dressings.",
+                        "Do not administer analgesics before surgery."
+                    ],
+                    correct: 0,
+                    rationale: "The goal of prevention of bleeding episodes is directed toward decreasing the risk of injury. The child should be handled carefully when transferring to a cart."
+                },
+                {
+                    question: "Nursing strategies to improve the growth and development of the child with human immunodeficiency virus (HIV) infection should include what?",
+                    options: [
+                        "Provide only those foods that the child feels like eating.",
+                        "Fortify foods with nutritional supplements to maximize quality of intake.",
+                        "Weigh the child and measure height and muscle mass on a daily basis.",
+                        "Provide high-fat and high-calorie meals and snacks to meet body requirements for growth."
+                    ],
+                    correct: 1,
+                    rationale: "HIV infection often leads to marked failure to thrive and multiple nutritional deficiencies. The nurse should implement intensive nutritional interventions if the child's growth begins to slow or weight begins to decrease."
+                },
+                {
+                    question: "What medication is classified as an antiretroviral?",
+                    options: ["Dapsone (Aczone)", "Pentamidine (Pentam)", "Didanosine (Videx)", "Trimethoprim-sulfamethoxazole (Bactrim)"],
+                    correct: 2,
+                    rationale: "Classes of antiretroviral agents include nucleoside reverse transcriptase inhibitors (e.g., didanosine), nonnucleoside reverse transcriptase inhibitors, and protease inhibitors."
+                },
+                {
+                    question: "The nurse is caring for a child with hemophilia A. The child's activity is as tolerated. What activity is contraindicated for this child?",
+                    options: ["Ambulating to the cafeteria", "Active range of motion", "Ambulating to the playroom", "Passive range of motion exercises"],
+                    correct: 3,
+                    rationale: "Passive range of motion exercises should never be part of an exercise regimen after an acute episode because the joint capsule could easily be stretched and bleeding could recur."
+                },
+                {
+                    question: "What condition precipitates polycythemia?",
+                    options: ["Dehydration", "Severe infections", "Immunosuppression", "Prolonged tissue hypoxia"],
+                    correct: 3,
+                    rationale: "Oxygen transport depends on both the number of circulating RBCs and the amount of normal hemoglobin in the cell. This explains why polycythemia occurs in conditions characterized by prolonged tissue hypoxia."
+                },
+                {
+                    question: "The clinic nurse is evaluating lab results for a child. What recorded hemoglobin (Hgb) result is considered within the normal range?",
+                    options: ["9 g/dl", "10 g/dl", "11 g/dl", "12 g/dl"],
+                    correct: 3,
+                    rationale: "Normal hemoglobin (Hgb) determination is 11.5 to 15.5 g/dl."
+                },
+                {
+                    question: "The clinic nurse is evaluating lab results for a child. What recorded hematocrit (Hct) result is considered within the normal range?",
+                    options: ["30%", "40%", "50%", "60%"],
+                    correct: 1,
+                    rationale: "Normal hematocrit (Hct) is 35% to 45%."
+                },
+                {
+                    question: "The nurse is caring for a school-age child with severe anemia and activity intolerance. What diversional activity should the nurse plan for this child?",
+                    options: [
+                        "Playing a musical instrument",
+                        "Playing board or card games",
+                        "Participating in a game of table tennis",
+                        "Participating in decorating the hospital room"
+                    ],
+                    correct: 1,
+                    rationale: "Plan diversional activities that promote rest but prevent boredom and withdrawal. Playing board or card games would be appropriate as they cause less exertion."
+                },
+                {
+                    question: "The nurse is preparing to administer a unit of packed red blood cells to a hospitalized child. What is an appropriate action that applies to administering blood?",
+                    options: [
+                        "Take the vital signs every 15 minutes while blood is infusing.",
+                        "Use blood within 1 hour of its arrival from the blood bank.",
+                        "Administer the blood with 5% glucose in a piggyback setup.",
+                        "Administer the first 50 ml of blood slowly and stay with the child."
+                    ],
+                    correct: 3,
+                    rationale: "The nurse should administer the first 50 ml of blood or initial 20% of volume (whichever is smaller) slowly and stay with the child."
+                },
+                {
+                    question: "What rationale explains why prolonged use of oxygen should be discouraged in a child with anemia?",
+                    options: [
+                        "Prolonged use of oxygen can decrease erythropoiesis.",
+                        "Prolonged use of oxygen can interfere with iron production.",
+                        "Prolonged use of oxygen interferes with a child's appetite.",
+                        "Prolonged use of oxygen can affect the synthesis of hemoglobin."
+                    ],
+                    correct: 0,
+                    rationale: "Oxygen administration is of limited value, because each gram of hemoglobin is able to carry a limited amount of the gas. In addition, prolonged use of supplemental oxygen can decrease erythropoiesis."
+                },
+                {
+                    question: "The nurse is teaching a parent of an infant to limit the amount of formula to encourage the intake of iron rich food. What amount should the nurse teach to the parent?",
+                    options: ["500 ml", "750 ml", "1000 ml", "1250 ml"],
+                    correct: 2,
+                    rationale: "The nurse should teach the parent to limit the amount of formula to no more than 1 L/day to encourage intake of iron-rich solid foods."
+                },
+                {
+                    question: "A child with sickle cell disease is in a vasoocclusive crisis. What nonpharmacologic pain intervention should the nurse plan?",
+                    options: ["Exercise as a distraction", "Heat to the affected area", "Elevation of the extremity", "Cold compresses to the affected area"],
+                    correct: 1,
+                    rationale: "Frequently, heat to the affected area is soothing. Cold compresses are not applied to the area because doing so enhances vasoconstriction and occlusion."
+                },
+                {
+                    question: "What immunoglobulin pattern does the nurse expect in a child recently diagnosed with Wiskott-Aldrich syndrome?",
+                    options: ["Diminished levels of IgG", "Diminished levels of IgA", "Diminished levels of IgM", "Diminished levels of IgE"],
+                    correct: 2,
+                    rationale: "The level of IgM is diminished early in the course of the disease, but levels of IgG, IgA, and IgE may be elevated initially."
+                }
+            ],
+            
+            'multiple-response': [
+                {
+                    question: "The nurse is caring for a 14-year-old child with disseminated intravascular coagulation (DIC). What clinical manifestations should the nurse expect to observe? (Select all that apply.)",
+                    options: ["Petechiae", "Chronic diarrhea", "Hepatosplenomegaly", "Bleeding from openings in the skin", "Hypotension", "Purpura"],
+                    correct: [0, 3, 4, 5],
+                    rationale: "Some clinical manifestations of DIC are petechiae, bleeding from openings in the skin, hypotension, and purpura."
+                },
+                {
+                    question: "What activity should the school nurse recommend for a child with hemophilia A? (Select all that apply.)",
+                    options: ["Golf", "Soccer", "Rugby", "Jogging", "Swimming"],
+                    correct: [0, 3, 4],
+                    rationale: "Children and adolescents with severe hemophilia can participate in noncontact sports such as swimming, golf, walking, jogging, fishing, and bowling."
+                },
+                {
+                    question: "What are signs and symptoms of anemia? (Select all that apply.)",
+                    options: ["Pallor", "Fatigue", "Dilute urine", "Bradycardia", "Muscle weakness"],
+                    correct: [0, 1, 4],
+                    rationale: "Signs and symptoms of anemia include pallor, fatigue, and muscle weakness."
+                },
+                {
+                    question: "The nurse is administering a unit of blood to a child. What are signs and symptoms of a transfusion reaction? (Select all that apply.)",
+                    options: ["Chills", "Shaking", "Flank pain", "Hypothermia", "Sudden severe headache"],
+                    correct: [0, 1, 2, 4],
+                    rationale: "Signs and symptoms of a transfusion reaction include chills, shaking, flank pain, and sudden severe headache."
+                },
+                {
+                    question: "The nurse is teaching parents of a child being discharged from the hospital after a splenectomy about the risk of infection. What should the nurse include in the teaching session? (Select all that apply.)",
+                    options: [
+                        "Avoid obtaining the pneumococcal vaccination for the child.",
+                        "Avoid obtaining the meningococcal vaccination for the child.",
+                        "The child should receive prophylactic penicillin for certain procedures.",
+                        "Have the child immunized with the Haemophilus influenzae type b vaccination.",
+                        "Notify the health care provider if your child develops a fever of 38.5 C (101.3 F)."
+                    ],
+                    correct: [2, 3, 4],
+                    rationale: "Because of the risk of life-threatening bacterial infection after splenectomy, these children are immunized with the pneumococcal, meningococcal, and H. influenzae type b vaccines before surgery and receive prophylactic penicillin for several years after splenectomy."
+                },
+                {
+                    question: "The clinic nurse is evaluating causes for iron deficiency caused by inadequate supply of iron. What should the nurse recognize as causes for iron deficiency caused by an inadequate iron supply? (Select all that apply.)",
+                    options: ["Prematurity", "Slow growth rate", "Excessive milk intake", "Severe iron deficiency in the mother", "Exclusive breastfeeding of infant from birth to 3 months"],
+                    correct: [0, 2, 3],
+                    rationale: "Causes for iron deficiency caused by an inadequate supply of iron include prematurity, excessive milk intake, and severe iron deficiency in the mother."
+                },
+                {
+                    question: "The clinic nurse is evaluating causes for iron deficiency due to impaired iron absorption. What should the nurse recognize as causes for iron deficiency due to impaired iron absorption? (Select all that apply.)",
+                    options: ["Gastric acidity", "Chronic diarrhea", "Lactose intolerance", "Absence of phosphates", "Inflammatory bowel disease"],
+                    correct: [1, 2, 4],
+                    rationale: "Causes for iron deficiency due to impaired iron absorption include chronic diarrhea, lactose intolerance, and inflammatory bowel disease."
+                },
+                {
+                    question: "The nurse is preparing to admit a 1-month-old infant with severe congenital neutropenia (Kostmann disease). What clinical features of severe congenital neutropenia should the nurse recognize? (Select all that apply.)",
+                    options: ["Anemia is present.", "Neutropenia is present.", "The illness is severe.", "It has a dominant inheritance pattern.", "There are decreased eosinophils in the bone marrow."],
+                    correct: [0, 1, 2],
+                    rationale: "The clinical features of severe congenital neutropenia include anemia and neutropenia, and the illness is severe."
+                },
+                {
+                    question: "The nurse is preparing to admit a 4-year-old child with chronic benign neutropenia. What clinical features of chronic benign neutropenia should the nurse recognize? (Select all that apply.)",
+                    options: ["Gingivitis is present.", "Anemia is not present.", "Monocytosis is present.", "It has an autosomal recessive pattern.", "Treatment is by bone marrow transplantation."],
+                    correct: [0, 1, 2],
+                    rationale: "The clinical features of chronic benign neutropenia include gingivitis, no anemia, and monocytosis."
+                },
+                {
+                    question: "The nurse is caring for a 12-year-old child with b-thalassemia. What clinical manifestations should the nurse expect to observe? (Select all that apply.)",
+                    options: ["Anorexia", "Unexplained fever", "Enlarged spleen or liver", "Bronzed, freckled complexion", "Precocious sexual development"],
+                    correct: [0, 1, 2, 3],
+                    rationale: "The clinical manifestations of b-thalassemia include anorexia; unexplained fever; an enlarged spleen or liver; and a bronzed, freckled complexion."
+                }
+            ],
+            
+            'calculations': [
+                {
+                    question: "A health care provider prescribes morphine sulfate, 0.2 mg/kg IV every 2-4 hours as needed for pain for a child with sickle cell disease. The child weighs 20 kg. The medication label states: Morphine sulfate 5 mg/mL. How many milliliters will the nurse prepare to administer one dose?",
+                    options: ["0.4 mL", "0.8 mL", "1.0 mL", "2.0 mL"],
+                    correct: 1,
+                    rationale: "Dose = 0.2 mg/kg × 20 kg = 4 mg. Volume = 4 mg ÷ 5 mg/mL = 0.8 mL"
+                },
+                {
+                    question: "The health care provider has prescribed a unit of packed red blood cells to be administered over 3 hours to a child with sickle cell disease. The unit totals 240 mL. At what rate (mL/hr) should the nurse set the infusion pump?",
+                    options: ["60 mL/hr", "80 mL/hr", "100 mL/hr", "120 mL/hr"],
+                    correct: 1,
+                    rationale: "Rate = 240 mL ÷ 3 hr = 80 mL/hr"
+                },
+                {
+                    question: "A health care provider prescribes iron (Niferex) elixir, 2 mg/kg orally daily for a preterm infant. The infant weighs 4 kg. The medication label states: Niferex 100 mg/5 mL. How many milliliters will the nurse prepare to administer one dose?",
+                    options: ["0.2 mL", "0.4 mL", "0.5 mL", "1.0 mL"],
+                    correct: 1,
+                    rationale: "Dose = 2 mg/kg × 4 kg = 8 mg. Volume = (8 mg ÷ 100 mg) × 5 mL = 0.08 × 5 mL = 0.4 mL"
+                },
+                {
+                    question: "A child with sickle cell disease requires 150% of the 24-hour fluid maintenance. Calculate the 24-hour maintenance fluid requirement (mL/day) for a child weighing 12 kg.",
+                    options: ["1100 mL/day", "1500 mL/day", "1600 mL/day", "1650 mL/day"],
+                    correct: 3,
+                    rationale: "First 10 kg: 100 mL/kg × 10 kg = 1000 mL. Next 2 kg: 50 mL/kg × 2 kg = 100 mL. Total maintenance = 1000 + 100 = 1100 mL/day. 150% requirement = 1100 mL × 1.5 = 1650 mL/day"
+                },
+                {
+                    question: "A health care provider prescribes ibuprofen (Motrin), 5 mg/kg PO every 6-8 hours as needed for pain for a child with sickle cell disease. The child weighs 16 kg. The medication label states: Ibuprofen 100 mg/5 mL. How many milliliters will the nurse prepare to administer one dose?",
+                    options: ["3 mL", "4 mL", "5 mL", "8 mL"],
+                    correct: 1,
+                    rationale: "Dose = 5 mg/kg × 16 kg = 80 mg. Volume = (80 mg ÷ 100 mg) × 5 mL = 0.8 × 5 mL = 4 mL"
+                },
+                {
+                    question: "A health care provider prescribes OxyContin (Oxycodone), 7.5 mg PO every 4-6 hours as needed for pain for a child with sickle cell disease. The medication label states: OxyContin 5 mg/1 mL. How many milliliters will the nurse prepare to administer one dose?",
+                    options: ["1.0 mL", "1.5 mL", "2.0 mL", "2.5 mL"],
+                    correct: 1,
+                    rationale: "Volume = 7.5 mg ÷ 5 mg/mL = 1.5 mL"
+                },
+                {
+                    question: "A health care provider prescribes Kytril (granisetron), 10 mcg/kg IV every 4-6 hours as needed for nausea for a child who had a reaction to a blood transfusion. The child weighs 20 kg. The medication label states: Kytril 100 mcg/1 mL. How many milliliters will the nurse prepare to administer one dose?",
+                    options: ["1 mL", "2 mL", "3 mL", "4 mL"],
+                    correct: 1,
+                    rationale: "Dose = 10 mcg/kg × 20 kg = 200 mcg. Volume = 200 mcg ÷ 100 mcg/mL = 2 mL"
+                }
+            ],
+            
+            'all': []
+        };
+
+        // Combine all questions for the 'all' section
+        sections['all'] = [
+            ...sections['multiple-choice'].map(q => ({...q, section: 'multiple-choice'})),
+            ...sections['multiple-response'].map(q => ({...q, section: 'multiple-response'})),
+            ...sections['calculations'].map(q => ({...q, section: 'calculations'}))
+        ];
+
+        let currentSection = 'multiple-choice';
+        let currentQuestion = 0;
+        let selectedOption = null;
+        let selectedOptions = [];
+        let isSubmitted = false;
+        let answers = {
+            'multiple-choice': Array(sections['multiple-choice'].length).fill(null),
+            'multiple-response': Array(sections['multiple-response'].length).fill({selected: [], submitted: false}),
+            'calculations': Array(sections['calculations'].length).fill(null),
+            'all': Array(sections['all'].length).fill(null)
+        };
+
+        function setSection(section) {
+            currentSection = section;
+            currentQuestion = 0;
+            selectedOption = null;
+            selectedOptions = [];
+            isSubmitted = false;
+            
+            document.querySelectorAll('.section-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            loadQuestion();
+        }
+
+        function isMultipleResponseQuestion() {
+            if (currentSection === 'all') {
+                const questionData = getCurrentQuestionData();
+                return questionData?.section === 'multiple-response' || Array.isArray(questionData?.correct);
+            }
+            return currentSection === 'multiple-response';
+        }
+
+        function isCalculationSection() {
+            if (currentSection === 'all') {
+                const questionData = getCurrentQuestionData();
+                return questionData?.section === 'calculations';
+            }
+            return currentSection === 'calculations';
+        }
+
+        function getCurrentQuestionData() {
+            if (currentSection === 'all') {
+                return sections['all'][currentQuestion] || null;
+            } else {
+                return sections[currentSection][currentQuestion];
+            }
+        }
+
+        function loadQuestion() {
+            const questionData = getCurrentQuestionData();
+            
+            if (!questionData) return;
+            
+            const isMultipleResponse = isMultipleResponseQuestion();
+            const isCalculation = isCalculationSection();
+            
+            // Update UI elements visibility
+            document.getElementById('calculationContainer').style.display = isCalculation ? 'flex' : 'none';
+            document.getElementById('options').style.display = isCalculation ? 'none' : 'flex';
+            document.getElementById('multipleSelectIndicator').style.display = isMultipleResponse ? 'block' : 'none';
+            document.getElementById('multipleSelectInstructions').style.display = isMultipleResponse ? 'block' : 'none';
+            document.getElementById('cancelBtn').classList.remove('show');
+            document.getElementById('submitBtn').style.display = isMultipleResponse ? 'flex' : 'none';
+            document.getElementById('questionNumber').textContent = currentQuestion + 1;
+            
+            let totalQuestions = getTotalQuestions();
+            
+            const progress = ((currentQuestion + 1) / totalQuestions) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            document.getElementById('counter').textContent = `${currentQuestion + 1}/${totalQuestions}`;
+            
+            if (isCalculation) {
+                document.getElementById('calculationQuestion').textContent = questionData.question;
+                loadCalculationOptions(questionData);
+            } else {
+                document.getElementById('question').textContent = questionData.question;
+                loadOptions(questionData);
+            }
+            
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('rationale').classList.remove('show');
+            
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            const isLastQuestion = currentQuestion >= totalQuestions - 1;
+            document.getElementById('nextBtn').textContent = isLastQuestion ? 'Finish ➡️' : 'Next ➡️';
+            document.getElementById('nextBtn').disabled = true;
+            
+            // Load saved answer state
+            const storedAnswer = answers[currentSection][currentQuestion];
+            if (storedAnswer !== null && storedAnswer !== undefined) {
+                if (isMultipleResponse) {
+                    selectedOptions = storedAnswer.selected || [];
+                    isSubmitted = storedAnswer.submitted || false;
+                    
+                    if (isSubmitted) {
+                        showFeedbackForMultipleResponse(questionData);
+                        document.getElementById('nextBtn').disabled = false;
+                        document.getElementById('submitBtn').disabled = true;
+                    } else {
+                        highlightSelectedOptionsForMultipleResponse();
+                        document.getElementById('submitBtn').disabled = selectedOptions.length === 0;
+                        document.getElementById('nextBtn').disabled = false;
+                        if (selectedOptions.length > 0) {
+                            document.getElementById('cancelBtn').classList.add('show');
+                        }
+                    }
+                } else if (isCalculation) {
+                    selectedOption = storedAnswer;
+                    highlightCalculationOption(storedAnswer, questionData);
+                    showFeedback(storedAnswer, questionData);
+                    document.getElementById('nextBtn').disabled = false;
+                    document.getElementById('cancelBtn').classList.add('show');
+                } else {
+                    selectedOption = storedAnswer;
+                    highlightSelectedOption(storedAnswer, questionData);
+                    showFeedback(storedAnswer, questionData);
+                    document.getElementById('nextBtn').disabled = false;
+                    document.getElementById('cancelBtn').classList.add('show');
+                }
+            } else {
+                selectedOption = null;
+                selectedOptions = [];
+                isSubmitted = false;
+                if (isMultipleResponse) {
+                    document.getElementById('submitBtn').disabled = true;
+                }
+            }
+        }
+
+        function loadCalculationOptions(questionData) {
+            const calculationOptions = document.getElementById('calculationOptions');
+            calculationOptions.innerHTML = '';
+            
+            if (questionData.options) {
+                questionData.options.forEach((option, index) => {
+                    const optionDiv = document.createElement('div');
+                    optionDiv.className = 'calculation-option';
+                    optionDiv.textContent = option;
+                    optionDiv.onclick = () => selectCalculationOption(index, questionData);
+                    calculationOptions.appendChild(optionDiv);
+                });
+                
+                const storedAnswer = answers[currentSection][currentQuestion];
+                if (storedAnswer !== null && storedAnswer !== undefined) {
+                    highlightCalculationOption(storedAnswer, questionData);
+                }
+            }
+        }
+
+        function loadOptions(questionData) {
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+            
+            questionData.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.innerHTML = `
+                    <div class="option-letter">${String.fromCharCode(65 + index)}</div>
+                    <div class="option-text">${option}</div>
+                `;
+                optionElement.onclick = () => selectOption(index, questionData);
+                optionsContainer.appendChild(optionElement);
+            });
+        }
+
+        function selectOption(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            if (isMultipleResponseQuestion()) {
+                handleMultipleResponseSelect(index, questionData);
+            } else {
+                handleSingleSelect(index, questionData);
+            }
+        }
+
+        function selectCalculationOption(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            answers[currentSection][currentQuestion] = index;
+            selectedOption = index;
+            
+            highlightCalculationOption(index, questionData);
+            showFeedback(index, questionData);
+            document.getElementById('nextBtn').disabled = false;
+            document.getElementById('cancelBtn').classList.add('show');
+        }
+
+        function handleSingleSelect(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            answers[currentSection][currentQuestion] = index;
+            selectedOption = index;
+            
+            highlightSelectedOption(index, questionData);
+            showFeedback(index, questionData);
+            document.getElementById('nextBtn').disabled = false;
+            document.getElementById('cancelBtn').classList.add('show');
+        }
+
+        function handleMultipleResponseSelect(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            if (isSubmitted) return;
+            
+            const optionIndex = selectedOptions.indexOf(index);
+            if (optionIndex === -1) {
+                selectedOptions.push(index);
+            } else {
+                selectedOptions.splice(optionIndex, 1);
+            }
+            
+            const options = document.querySelectorAll('.option');
+            options.forEach((option, i) => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+                if (selectedOptions.includes(i)) {
+                    option.classList.add('selected');
+                }
+            });
+            
+            // Save the selection
+            if (!answers[currentSection][currentQuestion]) {
+                answers[currentSection][currentQuestion] = {selected: [], submitted: false};
+            }
+            answers[currentSection][currentQuestion].selected = selectedOptions;
+            answers[currentSection][currentQuestion].submitted = false;
+            
+            document.getElementById('submitBtn').disabled = selectedOptions.length === 0;
+            document.getElementById('nextBtn').disabled = false;
+            document.getElementById('cancelBtn').classList.toggle('show', selectedOptions.length > 0);
+        }
+
+        function highlightCalculationOption(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            const options = document.querySelectorAll('.calculation-option');
+            
+            options.forEach((option, i) => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+                if (i === index) {
+                    if (i === questionData.correct) {
+                        option.classList.add('correct');
+                    } else {
+                        option.classList.add('incorrect');
+                        options[questionData.correct].classList.add('correct');
+                    }
+                }
+            });
+        }
+
+        function highlightSelectedOption(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            const options = document.querySelectorAll('.option');
+            
+            options.forEach((option, i) => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+                
+                if (i === index) {
+                    if (i === questionData.correct) {
+                        option.classList.add('correct');
+                    } else {
+                        option.classList.add('incorrect');
+                        options[questionData.correct].classList.add('correct');
+                    }
+                }
+            });
+        }
+
+        function highlightSelectedOptionsForMultipleResponse() {
+            const options = document.querySelectorAll('.option');
+            
+            options.forEach((option, i) => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+                if (selectedOptions.includes(i)) {
+                    option.classList.add('selected');
+                }
+            });
+        }
+
+        function submitAnswer() {
+            if (selectedOptions.length === 0) return;
+            
+            isSubmitted = true;
+            
+            if (!answers[currentSection][currentQuestion]) {
+                answers[currentSection][currentQuestion] = {selected: [], submitted: false};
+            }
+            answers[currentSection][currentQuestion].submitted = true;
+            
+            const questionData = getCurrentQuestionData();
+            showFeedbackForMultipleResponse(questionData);
+            document.getElementById('nextBtn').disabled = false;
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('cancelBtn').classList.remove('show');
+        }
+
+        function showFeedback(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            const feedback = document.getElementById('feedback');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackText = document.getElementById('feedbackText');
+            const rationale = document.getElementById('rationale');
+            const rationaleText = document.getElementById('rationaleText');
+            
+            if (index === questionData.correct) {
+                feedback.className = 'feedback correct';
+                feedbackIcon.textContent = '✅';
+                feedbackText.textContent = 'Correct! Well done.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedbackIcon.textContent = '❌';
+                const correctLetter = String.fromCharCode(65 + questionData.correct);
+                feedbackText.textContent = `Incorrect. Correct: ${correctLetter}`;
+            }
+            
+            feedback.style.display = 'flex';
+            rationaleText.textContent = questionData.rationale;
+            rationale.classList.add('show');
+        }
+
+        function showFeedbackForMultipleResponse(questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            const feedback = document.getElementById('feedback');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackText = document.getElementById('feedbackText');
+            const rationale = document.getElementById('rationale');
+            const rationaleText = document.getElementById('rationaleText');
+            
+            const allCorrectSelected = questionData.correct.every(c => selectedOptions.includes(c));
+            const noIncorrectSelected = selectedOptions.every(s => questionData.correct.includes(s));
+            
+            const options = document.querySelectorAll('.option');
+            options.forEach((option, i) => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+                if (questionData.correct.includes(i)) {
+                    option.classList.add('correct');
+                }
+                if (selectedOptions.includes(i) && !questionData.correct.includes(i)) {
+                    option.classList.add('incorrect');
+                }
+            });
+            
+            if (allCorrectSelected && noIncorrectSelected) {
+                feedback.className = 'feedback correct';
+                feedbackIcon.textContent = '✅';
+                feedbackText.textContent = 'Perfect! All correct selected.';
+            } else if (allCorrectSelected && !noIncorrectSelected) {
+                feedback.className = 'feedback incorrect';
+                feedbackIcon.textContent = '⚠️';
+                feedbackText.textContent = 'Almost! All correct + some incorrect.';
+            } else if (!allCorrectSelected && noIncorrectSelected) {
+                feedback.className = 'feedback incorrect';
+                feedbackIcon.textContent = '⚠️';
+                feedbackText.textContent = 'Partially correct! Some correct, missed others.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedbackIcon.textContent = '❌';
+                feedbackText.textContent = 'Incorrect. Missed correct & selected incorrect.';
+            }
+            
+            feedback.style.display = 'flex';
+            rationaleText.textContent = questionData.rationale;
+            rationale.classList.add('show');
+        }
+
+        function cancelSelection() {
+            const questionData = getCurrentQuestionData();
+            
+            if (isMultipleResponseQuestion()) {
+                selectedOptions = [];
+                isSubmitted = false;
+                
+                const options = document.querySelectorAll('.option');
+                options.forEach(option => {
+                    option.classList.remove('selected', 'correct', 'incorrect');
+                });
+                
+                if (answers[currentSection][currentQuestion]) {
+                    answers[currentSection][currentQuestion] = {selected: [], submitted: false};
+                }
+                
+                document.getElementById('nextBtn').disabled = true;
+                document.getElementById('submitBtn').disabled = true;
+                document.getElementById('feedback').style.display = 'none';
+                document.getElementById('rationale').classList.remove('show');
+                document.getElementById('cancelBtn').classList.remove('show');
+            } else if (isCalculationSection()) {
+                answers[currentSection][currentQuestion] = null;
+                selectedOption = null;
+                
+                document.querySelectorAll('.calculation-option').forEach(option => {
+                    option.classList.remove('selected', 'correct', 'incorrect');
+                });
+                
+                document.getElementById('feedback').style.display = 'none';
+                document.getElementById('rationale').classList.remove('show');
+                document.getElementById('nextBtn').disabled = true;
+                document.getElementById('cancelBtn').classList.remove('show');
+            } else {
+                answers[currentSection][currentQuestion] = null;
+                selectedOption = null;
+                
+                const options = document.querySelectorAll('.option');
+                options.forEach(option => {
+                    option.classList.remove('selected', 'correct', 'incorrect');
+                });
+                
+                document.getElementById('feedback').style.display = 'none';
+                document.getElementById('rationale').classList.remove('show');
+                document.getElementById('nextBtn').disabled = true;
+                document.getElementById('cancelBtn').classList.remove('show');
+            }
+        }
+
+        function nextCard() {
+            const totalQuestions = getTotalQuestions();
+            
+            if (currentQuestion < totalQuestions - 1) {
+                currentQuestion++;
+                selectedOption = null;
+                selectedOptions = [];
+                isSubmitted = false;
+                loadQuestion();
+            } else {
+                let correctCount = 0;
+                let totalAnswered = 0;
+                
+                Object.keys(answers).forEach(section => {
+                    answers[section].forEach((answer, index) => {
+                        if (answer !== null && answer !== undefined) {
+                            totalAnswered++;
+                            const questionData = getQuestionData(section, index);
+                            
+                            if (Array.isArray(questionData?.correct)) {
+                                if (answer.submitted && Array.isArray(answer.selected)) {
+                                    const allCorrect = questionData.correct.every(c => answer.selected.includes(c));
+                                    const noIncorrect = answer.selected.every(s => questionData.correct.includes(s));
+                                    if (allCorrect && noIncorrect) correctCount++;
+                                }
+                            } else if (questionData?.section === 'calculations') {
+                                if (answer === questionData.correct) correctCount++;
+                            } else {
+                                if (answer === questionData?.correct) correctCount++;
+                            }
+                        }
+                    });
+                });
+                
+                alert(`Quiz completed!\n\nAnswered: ${totalAnswered}\nCorrect: ${correctCount}\n\nClick OK to restart.`);
+                
+                currentSection = 'multiple-choice';
+                currentQuestion = 0;
+                selectedOption = null;
+                selectedOptions = [];
+                isSubmitted = false;
+                answers = {
+                    'multiple-choice': Array(sections['multiple-choice'].length).fill(null),
+                    'multiple-response': Array(sections['multiple-response'].length).fill({selected: [], submitted: false}),
+                    'calculations': Array(sections['calculations'].length).fill(null),
+                    'all': Array(sections['all'].length).fill(null)
+                };
+                
+                setSection('multiple-choice');
+            }
+        }
+
+        function previousCard() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                const storedAnswer = answers[currentSection][currentQuestion];
+                
+                if (isMultipleResponseQuestion()) {
+                    selectedOptions = storedAnswer?.selected || [];
+                    isSubmitted = storedAnswer?.submitted || false;
+                } else {
+                    selectedOption = storedAnswer;
+                }
+                
+                loadQuestion();
+            }
+        }
+
+        function getTotalQuestions() {
+            if (currentSection === 'all') {
+                return sections['all'].length;
+            } else {
+                return sections[currentSection].length;
+            }
+        }
+
+        function getQuestionData(section, index) {
+            if (section === 'all') {
+                return sections['all'][index];
+            } else {
+                return sections[section][index];
+            }
+        }
+
+        // Initialize
+        setSection('multiple-choice');
+        
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(event) {
+            if (event.key >= '1' && event.key <= '4') {
+                const index = parseInt(event.key) - 1;
+                const questionData = getCurrentQuestionData();
+                if (!isCalculationSection()) {
+                    selectOption(index, questionData);
+                }
+            } else if (event.key >= 'a' && event.key <= 'd') {
+                const index = event.key.charCodeAt(0) - 97;
+                const questionData = getCurrentQuestionData();
+                if (!isCalculationSection()) {
+                    selectOption(index, questionData);
+                }
+            } else if (event.key === 'Enter' && isMultipleResponseQuestion()) {
+                if (selectedOptions.length > 0 && !isSubmitted) {
+                    submitAnswer();
+                }
+            } else if (event.key === 'ArrowLeft') {
+                if (!document.getElementById('prevBtn').disabled) {
+                    previousCard();
+                }
+            } else if (event.key === 'ArrowRight') {
+                if (!document.getElementById('nextBtn').disabled) {
+                    nextCard();
+                }
+            } else if (event.key === ' ' || event.key === 'Spacebar') {
+                if (!document.getElementById('nextBtn').disabled && !isMultipleResponseQuestion()) {
+                    nextCard();
+                }
+            } else if (event.key === 'Escape') {
+                cancelSelection();
+            }
+        });
+    </script>
+</body>
+</html>
